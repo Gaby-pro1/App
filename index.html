@@ -1,0 +1,75 @@
+<!DOCTYPE html><html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maintenance App</title>
+  <style>
+    body { font-family: Arial; padding: 20px; background: #f5f5f5; }
+    h2 { text-align: center; }
+    input, button { padding: 10px; margin: 5px; }
+    table { width: 100%; margin-top: 20px; border-collapse: collapse; }
+    th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+    button { cursor: pointer; }
+  </style>
+</head>
+<body><h2>Maintenance Tracker</h2><h3>Add Equipment</h3>
+<input type="text" id="name" placeholder="Equipment Name">
+<input type="text" id="location" placeholder="Location">
+<button onclick="addEquipment()">Add</button><h3>Equipment List</h3>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Location</th>
+      <th>Action</th>
+    </tr>
+  </thead>
+  <tbody id="equipmentList"></tbody>
+</table><script>
+let equipment = JSON.parse(localStorage.getItem('equipment')) || [];
+
+function saveData() {
+  localStorage.setItem('equipment', JSON.stringify(equipment));
+}
+
+function addEquipment() {
+  const name = document.getElementById('name').value;
+  const location = document.getElementById('location').value;
+
+  if (!name || !location) {
+    alert('Fill all fields');
+    return;
+  }
+
+  equipment.push({ name, location });
+  saveData();
+  displayEquipment();
+
+  document.getElementById('name').value = '';
+  document.getElementById('location').value = '';
+}
+
+function deleteEquipment(index) {
+  equipment.splice(index, 1);
+  saveData();
+  displayEquipment();
+}
+
+function displayEquipment() {
+  const list = document.getElementById('equipmentList');
+  list.innerHTML = '';
+
+  equipment.forEach((item, index) => {
+    list.innerHTML += `
+      <tr>
+        <td>${item.name}</td>
+        <td>${item.location}</td>
+        <td><button onclick="deleteEquipment(${index})">Delete</button></td>
+      </tr>
+    `;
+  });
+}
+
+displayEquipment();
+</script></body>
+</html>
